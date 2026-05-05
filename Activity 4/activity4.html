@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity 4 — User Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1d3557 100%);
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    /* ── HEADER BADGE ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2a9ba6;
+      background: rgba(42,155,166,0.15);
+      border: 1px solid rgba(42,155,166,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2a9ba6;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── FORM GROUP ── */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    /* Fix select dropdown options */
+    select option {
+      background: #1d3557;
+      color: white;
+      padding: 10px;
+    }
+
+    input::placeholder { color: rgba(255,255,255,0.3); }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background: rgba(42,155,166,0.08);
+      border-color: #2a9ba6;
+      box-shadow: 0 0 0 3px rgba(42,155,166,0.15);
+    }
+
+    /* ── RADIO BUTTONS ── */
+    .options-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 10px;
+    }
+
+    .options-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .options-row label:hover {
+      background: rgba(42,155,166,0.12);
+      border-color: rgba(42,155,166,0.3);
+    }
+
+    input[type="radio"] {
+      width: 18px; height: 18px;
+      accent-color: #2a9ba6;
+      cursor: pointer;
+    }
+
+    /* ── CHECKBOXES ── */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .checkbox-grid label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .checkbox-grid label:hover {
+      background: rgba(42,155,166,0.12);
+      border-color: rgba(42,155,166,0.3);
+    }
+
+    input[type="checkbox"] {
+      width: 18px; height: 18px;
+      accent-color: #2a9ba6;
+      cursor: pointer;
+    }
+
+    /* ── BUTTONS ── */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 2.5rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit {
+      background: #2a9ba6;
+      color: white;
+      box-shadow: 0 4px 12px rgba(42,155,166,0.3);
+    }
+
+    .submit:hover {
+      background: #238b94;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(42,155,166,0.4);
+    }
+
+    .reset {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .reset:hover {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 500px) {
+      .card { padding: 2rem 1.5rem; }
+      h2 { font-size: 1.6rem; }
+      .options-row { flex-direction: column; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">Activity 4 — Forms &amp; Inputs</div>
+
+    <div class="card">
+      <h2>User Information</h2>
+      <p class="subtitle">Fill out the form below</p>
+
+      <form>
+
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Enter your first name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Enter your last name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="Enter your age" required>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="options-row">
+            <label><input type="radio" name="gender"> Male</label>
+            <label><input type="radio" name="gender"> Female</label>
+            <label><input type="radio" name="gender"> Other</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hobbies</label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox"> 😴 Sleeping</label>
+            <label><input type="checkbox"> 📺 Watching Shows</label>
+            <label><input type="checkbox"> 🎮 Playing Games</label>
+            <label><input type="checkbox"> 🍳 Cooking</label>
+            <label><input type="checkbox"> 📖 Reading</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Year Level</label>
+          <select required>
+            <option value="">Select your year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="submit">Submit</button>
+          <button type="reset" class="reset">Clear</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

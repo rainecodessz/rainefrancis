@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Raine Francis Damaolao</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d1b2a;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar a:hover { color: #2a9ba6; }
+    .navbar a.active { color: #2a9ba6; }
+
+    .portfolio-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .portfolio-header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .portfolio-header p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .activity-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #2a9ba6 0%, #ffb347 100%);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .activity-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .activity-card:hover {
+      transform: translateY(-8px);
+      background: rgba(42,155,166,0.08);
+      border-color: rgba(42,155,166,0.3);
+      box-shadow: 0 12px 40px rgba(42,155,166,0.2);
+    }
+
+    .activity-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #2a9ba6;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .activity-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+
+    .activity-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .activity-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2a9ba6;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: gap 0.3s ease;
+    }
+
+    .activity-link:hover {
+      gap: 12px;
+    }
+
+    .footer {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 5rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-header h1 { font-size: 2.5rem; }
+      .activities-grid { grid-template-columns: 1fr; }
+      .navbar a { margin: 0 1rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="portfolio-section">
+    <div class="portfolio-header">
+      <h1>My Activities</h1>
+      <p>11 projects showcasing HTML, CSS, and JavaScript skills</p>
+    </div>
+
+    <div class="activities-grid">
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 1</p>
+        <h3 class="activity-title">About Me</h3>
+        <p class="activity-desc">Personal introduction with profile information and hobbies</p>
+        <a href="Activity 1/activity1.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 2</p>
+        <h3 class="activity-title">Favorite Stuffs</h3>
+        <p class="activity-desc">Interactive form with inputs, radio buttons, and dropdowns</p>
+        <a href="Activity 2/activity2.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 3</p>
+        <h3 class="activity-title">Visual Archive</h3>
+        <p class="activity-desc">Basic layout and styling exercises</p>
+        <a href="Activity 3/activity3.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 4</p>
+        <h3 class="activity-title">User Form</h3>
+        <p class="activity-desc">Advanced layout techniques and design</p>
+        <a href="Activity 4/activity4.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 5</p>
+        <h3 class="activity-title">Website Prototype</h3>
+        <p class="activity-desc">Kamote Chips product page with responsive grid layout</p>
+        <a href="Activity 5/index.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 6</p>
+        <h3 class="activity-title">Website Vercel</h3>
+        <p class="activity-desc">E-commerce cart with add/remove items and checkout</p>
+        <a href="Activity 6/index.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 7</p>
+        <h3 class="activity-title">Date & Time Display</h3>
+        <p class="activity-desc">JavaScript button that displays formatted date and time</p>
+        <a href="Activity 7/activity7.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 8</p>
+        <h3 class="activity-title">Alert Box</h3>
+        <p class="activity-desc">JavaScript alert popup demonstration</p>
+        <a href="Activity 8/activity8.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 9</p>
+        <h3 class="activity-title">Prompt Box</h3>
+        <p class="activity-desc">JavaScript prompt that asks for user input and displays response</p>
+        <a href="Activity 9/activity9.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 10</p>
+        <h3 class="activity-title">Calculator</h3>
+        <p class="activity-desc">Arithmetic calculator with external JavaScript file</p>
+        <a href="Activity 10/activity10.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+      <div class="activity-card">
+        <p class="activity-number">Activity 11</p>
+        <h3 class="activity-title">Loops</h3>
+        <p class="activity-desc">Capstone project demonstrating all learned skills</p>
+        <a href="Activity 11/act11.html" target="_blank" class="activity-link">View Project →</a>
+      </div>
+
+    </div>  
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Raine Francis Damaolao | Web Development Portfolio</p>
+  </footer>
+
+</body>
+</html>

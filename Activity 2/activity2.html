@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Life & Leisure | Aesthetic Archive</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+      <script src="https://unpkg.com/lucide@latest"></script>
+      <style>
+          body {
+              font-family: 'Inter', sans-serif;
+              background-color: #fafafa;
+              color: #1a1a1a;
+              scroll-behavior: smooth;
+          }
+          .serif { font-family: 'Playfair Display', serif; }
+          
+          .reveal {
+              opacity: 0;
+              transform: translateY(30px);
+              transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .reveal.active {
+              opacity: 1;
+              transform: translateY(0);
+          }
+
+          .image-container {
+              position: relative;
+              overflow: hidden;
+              border-radius: 2rem;
+              box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+          }
+
+          .image-container img {
+              transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .image-container:hover img {
+              transform: scale(1.05);
+          }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .section-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fafafa; }
+        ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-zinc-200">
+    <nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-black/5 px-10 py-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="serif text-2xl font-bold tracking-tight">Archive.</div>
+            </div>
+            <div class="hidden sm:flex gap-12 text-[11px] font-bold uppercase tracking-widest text-black/50">
+                <a href="#botanical" class="nav-link text-black">Botanical</a>
+                <a href="#gastronomy" class="nav-link text-black">Gastronomy</a>
+                <a href="#voyage" class="nav-link text-black">Voyage</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-40 pb-20">
+        <section class="max-w-7xl mx-auto px-10 mb-40 reveal">
+            <span class="section-tag mb-6 block">Documenting Daily Aesthetics</span>
+            <h1 class="serif text-7xl md:text-9xl font-bold leading-[0.9] tracking-tight mb-10">
+                Life <br> <span class="italic font-normal">&</span> Leisure.
+            </h1>
+            <p class="max-w-xl text-lg text-black/40 leading-relaxed font-light">
+                A professional curation of the textures, tastes, and terrains that define our favorite moments. From organic essentials to world-class destinations.
+            </p>
+        </section>
+        <section id="botanical" class="max-w-7xl mx-auto px-10 mb-60">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+                <div class="lg:col-span-7 reveal">
+                    <div class="image-container aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1510627489930-0c1b41cc9c1f?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all" alt="Fresh Greens">
+                    </div>
+                </div>
+                <div class="lg:col-span-5 space-y-12 reveal" style="transition-delay: 0.2s;">
+                    <div>
+                        <span class="section-tag block mb-4" style="color: #4a7c59;">01 — Botanical Essentials</span>
+                        <h2 class="serif text-5xl font-bold mb-6">The Garden <br> Selection</h2>
+                        <p class="text-black/40 leading-relaxed mb-10">Pure, organic, and vibrantly alive. The foundation of a balanced palette.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-10">
+                        <div class="space-y-6">
+                            <h3 class="font-bold text-xs uppercase tracking-widest text-black/30">Vegetables</h3>
+                            <ul class="space-y-3 serif text-xl italic text-black/70">
+                                <li>Cabbage</li>
+                                <li>Carrots</li>
+                                <li>Lettuce</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-6">
+                            <h3 class="font-bold text-xs uppercase tracking-widest text-black/30">Fruits</h3>
+                            <ul class="space-y-3 serif text-xl italic text-black/70">
+                                <li>Apple</li>
+                                <li>Banana</li>
+                                <li>Orange</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="gastronomy" class="max-w-7xl mx-auto px-10 mb-60">
+            <div class="flex items-center justify-between mb-20 reveal">
+                <h2 class="serif text-5xl italic">Gastronomy & <br> Cravings</h2>
+                <div class="h-px w-40 bg-black/10 hidden md:block"></div>
+                <p class="text-xs font-bold uppercase tracking-widest text-black/30">Section 02</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div class="image-container aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="px-2">
+                        <h4 class="serif text-2xl font-bold mb-3">Neapolitan Pizza</h4>
+                        <p class="text-xs text-black/40 leading-relaxed uppercase tracking-wider">Premium Cravings // Fast Food</p>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="image-container aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="px-2">
+                        <h4 class="serif text-2xl font-bold mb-3">Angus Beef Burger</h4>
+                        <p class="text-xs text-black/40 leading-relaxed uppercase tracking-wider">Artisanal Build // Fast Food</p>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <div class="image-container aspect-square mb-8">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="px-2">
+                        <h4 class="serif text-2xl font-bold mb-3">Crispy Truffle Fries</h4>
+                        <p class="text-xs text-black/40 leading-relaxed uppercase tracking-wider">Signature Sides // Fast Food</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 p-12 rounded-[2.5rem] bg-zinc-900 text-white flex flex-col md:flex-row items-center justify-between gap-12 reveal">
+                <div class="space-y-6">
+                    <span class="section-tag text-white/30 tracking-[0.4em]">Refreshments</span>
+                    <h3 class="serif text-4xl italic">Carbonated Choice</h3>
+                    <ul class="flex flex-wrap gap-12 font-bold text-sm uppercase tracking-widest text-white/60">
+                        <li class="hover:text-white cursor-default transition-colors">Coca-Cola</li>
+                        <li class="hover:text-white cursor-default transition-colors">Sprite</li>
+                        <li class="hover:text-white cursor-default transition-colors italic">Natural Water</li>
+                    </ul>
+                </div>
+                <div class="w-32 h-32 rounded-full border border-white/20 flex items-center justify-center shrink-0">
+                    <i data-lucide="droplet" class="w-8 h-8 opacity-20"></i>
+                </div>
+            </div>
+        </section>
+        <section id="voyage" class="max-w-7xl mx-auto px-10">
+            <div class="flex flex-col md:flex-row gap-24 items-start">
+                <div class="w-full md:w-2/5 space-y-12 sticky top-40 reveal">
+                    <div>
+                        <span class="section-tag block mb-4" style="color: #3d5a80;">03 — The Voyage Archive</span>
+                        <h2 class="serif text-6xl md:text-8xl font-bold mb-8">Global <br> Pursuits.</h2>
+                        <p class="text-black/40 leading-relaxed">Three distinct coordinates, chosen for their unparalleled atmospheric depth and historical resonance.</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-6 group cursor-pointer">
+                            <span class="text-xs font-bold text-black/20 group-hover:text-black transition-colors">01</span>
+                            <span class="serif text-3xl italic group-hover:pl-4 transition-all">Switzerland (Alps)</span>
+                        </div>
+                        <div class="flex items-center gap-6 group cursor-pointer">
+                            <span class="text-xs font-bold text-black/20 group-hover:text-black transition-colors">02</span>
+                            <span class="serif text-3xl italic group-hover:pl-4 transition-all">Kyoto, Japan</span>
+                        </div>
+                        <div class="flex items-center gap-6 group cursor-pointer">
+                            <span class="text-xs font-bold text-black/20 group-hover:text-black transition-colors">03</span>
+                            <span class="serif text-3xl italic group-hover:pl-4 transition-all">Canada (Rockies)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-3/5 space-y-20">
+                    <div class="image-container aspect-video reveal">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover grayscale-[0.2]" alt="Switzerland">
+                    </div>
+                    <div class="image-container aspect-video reveal" style="transition-delay: 0.1s;">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover grayscale-[0.2]" alt="Japan">
+                    </div>
+                    <div class="image-container aspect-video reveal" style="transition-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover grayscale-[0.2]" alt="Canada">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="py-32 px-10 border-t border-black/5 bg-white text-center">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <h5 class="serif text-4xl italic">Archive.</h5>
+            <div class="flex justify-center gap-10 text-[10px] font-bold uppercase tracking-[0.5em] text-black/20">
+                <span>Ref: Activity 02</span>
+                <span>•</span>
+                <span>Established 2026</span>
+                <span>•</span>
+                <span>Curated Content</span>
+            </div>
+            <div class="flex justify-center gap-8 text-black/40">
+                <i data-lucide="instagram" class="w-4 h-4 hover:text-black transition-colors cursor-pointer"></i>
+                <i data-lucide="twitter" class="w-4 h-4 hover:text-black transition-colors cursor-pointer"></i>
+                <i data-lucide="globe" class="w-4 h-4 hover:text-black transition-colors cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealOnScroll.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const images = document.querySelectorAll('.image-container img');
+            images.forEach(img => {
+                const speed = 0.05;
+                const rect = img.parentElement.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const yPos = -(rect.top * speed);
+                    img.style.transform = `scale(1.1) translateY(${yPos}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

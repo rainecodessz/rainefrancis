@@ -1,0 +1,177 @@
+ <!DOCTYPE html>
+  <html lang="en" class="scroll-smooth">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Activity 3 | Visual Archive</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+      <script src="https://unpkg.com/lucide@latest"></script>
+      <style>
+          body {
+              font-family: 'Inter', sans-serif;
+              background-color: #ffffff;
+              color: #111;
+          }
+          .serif { font-family: 'Playfair Display', serif; }
+          
+          .reveal {
+              opacity: 0;
+              transform: translateY(40px);
+              transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .reveal.active {
+              opacity: 1;
+              transform: translateY(0);
+          }
+
+          .card-container {
+              position: relative;
+              overflow: hidden;
+              background: #f8f8f8;
+              border-radius: 1.5rem;
+              transition: all 0.5s ease;
+          }
+
+          .card-container img {
+              transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .card-container:hover img {
+              transform: scale(1.08);
+          }
+
+          .overlay {
+              background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+              opacity: 0;
+              transition: opacity 0.4s ease;
+          }
+
+          .card-container:hover .overlay {
+              opacity: 1;
+          }
+
+          .label-tag {
+              font-size: 9px;
+              font-weight: 700;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: #999;
+          }
+      </style>
+  </head>
+  <body class="selection:bg-zinc-100">
+
+      <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-black/[0.03] px-8 py-5">
+          <div class="max-w-7xl mx-auto flex justify-between items-center">
+              <div class="serif text-xl font-bold tracking-tight">Collection.03</div>
+              <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-widest text-black/50">
+                  <a href="#gallery" class="hover:text-black transition-colors">Explorer</a>
+                  <a href="#" class="hover:text-black transition-colors">Archive</a>
+                  <a href="#" class="hover:text-black transition-colors">Contact</a>
+              </div>
+          </div>
+      </nav>
+
+      <main class="pt-32 pb-40">
+          <section class="max-w-7xl mx-auto px-8 mb-24 reveal">
+              <span class="label-tag mb-4 block">Visual Storytelling</span>
+              <h1 class="serif text-6xl md:text-8xl font-bold leading-tight mb-8">
+                  Iconic <br> <span class="italic font-normal">Moments.</span>
+              </h1>
+              <p class="max-w-xl text-lg text-black/40 font-light leading-relaxed">
+                  A high-fidelity curation of cultural gravity, culinary art, and global architecture. Every image selected for its atmospheric resonance.
+              </p>
+          </section>
+
+      <section id="gallery" class="max-w-7xl mx-auto px-8">
+          <div class="border-t border-l border-black/10 grid grid-cols-1 md:grid-cols-3 overflow-hidden">
+              <div class="border-r border-b border-black/10 flex flex-col reveal">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/ako nalang kasi.jpeg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" alt="Sadbai">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 01 — Mood</span>
+                      <h3 class="serif text-xl font-bold italic">Sadbai</h3>
+                  </div>
+              </div>
+              <div class="border-r border-b border-black/10 flex flex-col reveal" style="transition-delay: 0.1s;">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/fav.webp" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" alt="Mango Float">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 02 — Dessert</span>
+                      <h3 class="serif text-xl font-bold italic">Mango Float</h3>
+                  </div>
+              </div>
+              <div class="border-r border-b border-black/10 flex flex-col reveal" style="transition-delay: 0.2s;">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/huzz.jpg" class="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-1000" alt="Huzz">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 03 — Identity</span>
+                      <h3 class="serif text-xl font-bold italic">Huzz</h3>
+                  </div>
+              </div>
+              <div class="border-r border-b border-black/10 flex flex-col reveal">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/kung.gif" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" alt="Eh paano kung">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 04 — Concept</span>
+                      <h3 class="serif text-xl font-bold italic">Eh paano kung</h3>
+                  </div>
+              </div>
+              <div class="border-r border-b border-black/10 flex flex-col reveal" style="transition-delay: 0.1s;">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/Shibuya type shi.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" alt="Shibuya Crossing">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 05 — Voyage</span>
+                      <h3 class="serif text-xl font-bold italic">Shibuya Crossing</h3>
+                  </div>
+              </div>
+              <div class="border-r border-b border-black/10 flex flex-col reveal" style="transition-delay: 0.2s;">
+                  <div class="aspect-[4/5] overflow-hidden">
+                      <img src="images/THE GOAT.webp" class="w-full h-full object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-1000" alt="Lebron">
+                  </div>
+                  <div class="py-6 px-8 bg-white mt-auto">
+                      <span class="label-tag block mb-1">Index 06 — Legend</span>
+                      <h3 class="serif text-xl font-bold italic">LEBRONNNN</h3>
+                  </div>
+              </div>
+          </div>
+      </section>
+      </main>
+
+      <footer class="py-24 border-t border-black/[0.03] text-center">
+          <div class="max-w-7xl mx-auto px-8 space-y-8">
+              <div class="serif text-3xl font-bold italic">Gallery Archive.03</div>
+              <div class="flex justify-center gap-10 text-[10px] font-bold uppercase tracking-[0.5em] text-black/20">
+                  <span>ID: Activity 3</span>
+                  <span>•</span>
+                  <span>Coded 2026</span>
+                  <span>•</span>
+                  <span>Universal Vibe</span>
+              </div>
+          </div>
+      </footer>
+
+      <script>
+          lucide.createIcons();
+
+          const revealElements = document.querySelectorAll('.reveal');
+          const revealObserver = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      entry.target.classList.add('active');
+                      revealObserver.unobserve(entry.target);
+                  }
+              });
+          }, { threshold: 0.1 });
+
+          revealElements.forEach(el => revealObserver.observe(el));
+      </script>
+  </body>
+  </html>

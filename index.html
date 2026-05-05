@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Raine Francis Damaolao</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d1b2a;
+      color: white;
+    }
+
+    .navbar {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar a:hover { color: #2a9ba6; }
+    .navbar a.active { color: #2a9ba6; }
+
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #2a9ba6;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+
+    .hero img {
+      width: 300px;
+      height: 350px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 4px solid rgba(42,155,166,0.3);
+      box-shadow: 0 20px 60px rgba(42,155,166,0.3);
+    }
+
+    .cards-section {
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: rgba(42,155,166,0.08);
+      border-color: rgba(42,155,166,0.3);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      color: #2a9ba6;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .card p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .slider-section {
+      max-width: 1000px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .slider-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: white;
+    }
+
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 4rem;
+      text-align: center;
+    }
+
+    .slide h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #2a9ba6;
+    }
+
+    .slide p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+    }
+
+    .slide a {
+      display: inline-block;
+      background: linear-gradient(135deg, #2a9ba6 0%, #1d6a72 100%);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+    }
+
+    .slide a:hover { transform: translateY(-3px); }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 2rem 0;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #2a9ba6;
+      width: 30px;
+      border-radius: 100px;
+    }
+
+    .footer {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 5rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .cards-section { grid-template-columns: 1fr; }
+      .navbar a { margin: 0 1rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="active">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Raine Francis Damaolao</h1>
+    <p>I am an IT student currently learning web development and improving my skills in creating simple and functional websites.</p>
+    <img src="images/Formal.png" alt="Raine Francis Damaolao">
+  </section>
+
+  <div class="cards-section">
+    <div class="card">
+      <h3>Information</h3>
+      <p>
+        <strong>Name:</strong> Raine Damaolao<br><br>
+        <strong>Age:</strong> 18<br><br>
+        <strong>Location:</strong> Cambinocot, Cebu, Cebu City<br><br>
+        <strong>Hobbies:</strong> Playing games, watching videos, and learning basic coding
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Experience</h3>
+      <p>
+        Created basic websites using HTML and CSS<br><br>
+        Completed school activities related to programming<br><br>
+        Currently learning JavaScript basics<br><br>
+        Developed a simple portfolio website for school project
+      </p>
+    </div>
+  </div>
+
+  <section class="slider-section">
+    <h2 class="slider-title">Featured Activities</h2>
+    <div class="slider-container">
+      <div class="slider" id="slider">
+        <div class="slide">
+          <h2>🛒 Kamote Chipsuh</h2>
+          <p>Full e-commerce cart with add/remove functionality and checkout</p>
+          <a href="Activity 6/index.html" target="_blank">View Activity 6</a>
+        </div>
+        <div class="slide">
+          <h2>📝 Favorite Stuffs</h2>
+          <p>Interactive form with validation and modern design</p>
+          <a href="Activity 2/activity2.html" target="_blank">View Activity 2</a>
+        </div>
+        <div class="slide">
+          <h2>🍠 Kamote Chips Prototype</h2>
+          <p>Responsive product grid with hover effects</p>
+          <a href="Activity 5/index.html" target="_blank">View Activity 5</a>
+        </div>
+        <div class="slide">
+          <h2>🔢 Calculator</h2>
+          <p>Arithmetic operations with external JavaScript file</p>
+          <a href="Activity 10/activity10.html" target="_blank">View Activity 10</a>
+        </div>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Raine Francis Damaolao | Web Development Portfolio</p>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slider = document.getElementById('slider');
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(n) {
+      currentSlide = n;
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 4;
+      goToSlide(currentSlide);
+    }, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity 7 — JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1d3557 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2a9ba6;
+      background: rgba(42,155,166,0.15);
+      border: 1px solid rgba(42,155,166,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 2rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2a9ba6;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 3rem;
+    }
+
+    /* ── BUTTON ── */
+    .btn {
+      background: linear-gradient(135deg, #2a9ba6 0%, #1d6a72 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(42,155,166,0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(42,155,166,0.5);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn span { position: relative; z-index: 1; }
+
+    /* ── OUTPUT ── */
+    .output {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: rgba(42,155,166,0.08);
+      border: 1px solid rgba(42,155,166,0.2);
+      border-radius: 14px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.4s ease;
+    }
+
+    .output.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .output p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2a9ba6;
+      line-height: 1.6;
+    }
+
+    .output .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .output .empty-state {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.9rem;
+    }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 500px) {
+      .card { padding: 2.5rem 1.5rem; }
+      h2 { font-size: 1.6rem; }
+      .btn { padding: 14px 28px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">Activity 7 — JavaScript Basics</div>
+
+    <div class="card">
+      <h2>My First JavaScript</h2>
+      <p class="subtitle">Click the button to see the magic ✨</p>
+
+      <button class="btn" onclick="showDateTime()">
+        <span>🕐 Display Date &amp; Time</span>
+      </button>
+
+      <div class="output" id="demo">
+        <p class="empty-state">Waiting for you to click...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showDateTime() {
+      const output = document.getElementById('demo');
+      const now = new Date();
+      
+      // Format the date and time nicely
+      const options = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      };
+      
+      const formattedDate = now.toLocaleDateString('en-US', options);
+      
+      output.innerHTML = `
+        <div>
+          <div class="icon">📅</div>
+          <p>${formattedDate}</p>
+        </div>
+      `;
+      
+      // Add show class for animation
+      output.classList.add('show');
+      
+      // Add pulse animation to button
+      const btn = document.querySelector('.btn');
+      btn.style.animation = 'pulse 0.3s ease';
+      setTimeout(() => btn.style.animation = '', 300);
+    }
+  </script>
+
+</body>
+</html>

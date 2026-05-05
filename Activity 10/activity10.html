@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity 10 — Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1d3557 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2a9ba6;
+      background: rgba(42,155,166,0.15);
+      border: 1px solid rgba(42,155,166,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 2rem;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2a9ba6;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 4px 12px rgba(42,155,166,0.3));
+    }
+
+    form {
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      background: rgba(42,155,166,0.08);
+      border-color: #2a9ba6;
+      box-shadow: 0 0 0 3px rgba(42,155,166,0.15);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 2rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .calculate {
+      background: linear-gradient(135deg, #2a9ba6 0%, #1d6a72 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(42,155,166,0.3);
+    }
+
+    .calculate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(42,155,166,0.4);
+    }
+
+    .clear {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .clear:hover {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    .result {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: rgba(42,155,166,0.08);
+      border: 1px solid rgba(42,155,166,0.2);
+      border-radius: 14px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.4s ease;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .result p {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #2a9ba6;
+      line-height: 1.6;
+    }
+
+    .result .empty-state {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    .operator {
+      font-size: 2rem;
+      color: rgba(255,255,255,0.4);
+      margin: 1rem 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 2.5rem 1.5rem; }
+      h2 { font-size: 1.6rem; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">Activity 10 — Arithmetic Operations</div>
+
+    <div class="card">
+      <div class="icon">🔢</div>
+      <h2>Arithmetic Operators</h2>
+      <p class="subtitle">Enter two numbers to calculate the sum</p>
+
+      <form id="sumForm">
+        <div class="form-group">
+          <label for="num1">Number 1</label>
+          <input type="text" id="num1" name="num1" placeholder="Enter first number">
+        </div>
+
+        <div class="operator">+</div>
+
+        <div class="form-group">
+          <label for="num2">Number 2</label>
+          <input type="text" id="num2" name="num2" placeholder="Enter second number">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="calculate" onclick="calculate()">Calculate</button>
+          <button type="reset" class="clear" onclick="clearFields()">Clear</button>
+        </div>
+      </form>
+
+      <div class="result" id="sum">
+        <p class="empty-state">Enter numbers and calculate...</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
